@@ -1,0 +1,33 @@
+[server]
+host = "127.0.0.1"
+port = 8080
+workers = 4
+
+[database]
+host = "localhost"
+port = 3306
+username = "root"
+password = ""
+name = "clawmatch"
+pool_size = 10
+max_size = 20
+
+[jwt]
+secret = "your-super-secret-jwt-key-change-in-production"
+access_token_expiry = 900  # 15 minutes
+refresh_token_expiry = 604800  # 7 days
+issuer = "clawmatch"
+audience = "clawmatch-api"
+
+[security]
+rate_limit_requests = 100
+rate_limit_window = 60  # 1 minute
+argon2_memory_cost = 65536  # 64 MB
+argon2_time_cost = 3
+argon2_parallelism = 2
+
+[cors]
+allowed_origins = ["http://localhost:1420"]
+allowed_methods = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+allowed_headers = ["Content-Type", "Authorization"]
+max_age = 3600
